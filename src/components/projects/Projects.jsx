@@ -35,7 +35,7 @@ const ProjectCard = ({ project, index, t }) => (
   >
     <Link to={`/projects/${project.slug}`} className="project-card-link-wrapper" aria-label={`View case study for ${project.name}`}>
       <div className="image-container">
-        <img src={project.image} alt={project.name} loading="lazy" />
+        {project.image ? <img src={project.image} alt={project.name} loading="lazy" /> : <div className="project-card-noimg" aria-hidden="true">{project.category}</div>}
         <div className="image-overlay" />
         {project.badge && (
           <div className="project-live-badge-clean">{project.badge}</div>
@@ -53,7 +53,7 @@ const ProjectCard = ({ project, index, t }) => (
           {project.credibility && (
             <span className="card-credibility-pill" title={project.credibility}>
               <VerifiedIcon style={{ fontSize: 13, marginInlineEnd: 4 }} />
-              {t('pEnterprise')}
+              {project.credibility.includes('Nahdet Misr') ? 'Nahdet Misr' : t('pEnterprise')}
             </span>
           )}
         </div>
@@ -122,8 +122,9 @@ export default function Projects() {
   const motionTuning = useMotionTuning();
   const [filter, setFilter] = useState('All');
 
-  const categories = ['All', ...Array.from(new Set(projectsData.map((p) => p.category)))];
-  const filtered = filter === 'All' ? projectsData : projectsData.filter((p) => p.category === filter);
+  const GROUPS = { Web: ['SaaS Platform','Full-Stack System','Full-Stack App','Fintech Platform','Operations Platform','E-Commerce / Salla App'], Mobile: ['Mobile App'], Integration: ['Integration'], 'Internal systems': ['Enterprise Platform','Enterprise System'] };
+  const categories = ['All', ...Object.keys(GROUPS)];
+  const filtered = filter === 'All' ? projectsData : projectsData.filter((p) => (GROUPS[filter] || []).includes(p.category));
 
   return (
     <motion.div

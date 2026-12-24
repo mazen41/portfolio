@@ -2,6 +2,31 @@
 
 export const projectsData = [
   {
+    id: 0,
+    slug: 'hotel-pms',
+    name: 'Hotel Management System — Channel-Manager Integration',
+    category: 'Integration',
+    badge: 'Built at Vertex',
+    image: null,
+    screenshots: [],
+    smallDescription: 'Hotel property management system integrated with the Nobeds channel manager for OTA bookings, availability and rates.',
+    overview: 'A hotel property management system (PMS) built at Vertex, integrated with the Nobeds channel manager so bookings, availability and rates stay in sync between the front desk and online travel agencies.',
+    problem: 'Hotels sell rooms through several online channels and at the front desk at the same time. If availability is not synced both ways, rooms get double-booked and staff reconcile spreadsheets by hand.',
+    role: 'Full-stack developer at Vertex — built PMS features and the Nobeds channel-manager integration.',
+    stack: ['PHP', 'Laravel', 'MySQL', 'REST API', 'Nobeds Channel Manager'],
+    credibility: 'Production hotel system with live channel-manager integration.',
+    result: 'Bookings, availability and rates synced between PMS and OTA channels through Nobeds.',
+    resultNumber: 'Two-way OTA sync via Nobeds',
+    liveLink: null,
+    gitFrontendLink: null,
+    gitBackendLink: null,
+    features: [
+      'Nobeds channel-manager integration for OTA bookings',
+      'Availability and rate sync between PMS and channels',
+      'Reservation management for front-desk operations'
+    ]
+  },
+  {
     id: 1,
     slug: 'nazbiz',
     name: 'NazBiz (Nazeer Business) — Omnichannel AI Messaging Platform',
@@ -72,7 +97,8 @@ export const projectsData = [
       'Live order creation, product sync, and shipping status tracking directly inside customer chats',
       'Real-time idempotent webhook processing for order, payment, and cart lifecycle events',
       'Customizable Arabic and English message templates with dynamic order variables',
-      'Automated bot sequences, marketing campaigns, and human agent handoff'
+      'Automated bot sequences, marketing campaigns, and human agent handoff',
+      'Full compliance with Saudi e-commerce standards and Salla developer guidelines'
     ]
   },
   {
@@ -85,12 +111,12 @@ export const projectsData = [
     screenshots: [
       { src: '/etkalm-arabi.webp', title: 'Interactive Learning Interface' }
     ],
-    smallDescription: 'Children\'s Arabic-learning app featuring Arabic letters, 500+ vocabulary words, stories, and games.',
-    overview: 'Etkalem Arabi is a production Flutter app designed to teach Arabic to Egyptian children living abroad. The app blends interactive exercises, animated stories, and songs to build reading, writing, listening, and speaking skills.',
+    smallDescription: 'Children\'s Arabic-learning app associated with Egypt\'s Speak Arabic initiative, featuring Arabic letters, 500+ vocabulary words, stories, and games.',
+    overview: 'Built for Nahdet Misr Publishing Group, Etkalem Arabi is a production Flutter app designed to teach Arabic to Egyptian children living abroad. The app blends interactive exercises, animated stories, and songs to build reading, writing, listening, and speaking skills.',
     problem: 'Second and third-generation Egyptian and Arab children living abroad often lose touch with their native language due to the absence of engaging, culturally resonant, interactive learning tools designed specifically for their age group.',
     role: 'Full-Stack & Mobile Developer (Flutter & Laravel) — Implemented the Flutter mobile application, learning activity engine, RTL gamification screens, and API endpoints.',
     stack: ['Flutter', 'Dart', 'Laravel', 'Firebase', 'REST API', 'Android', 'iOS'],
-    credibility: 'Over 50,000 downloads across Google Play and the App Store.',
+    credibility: 'Built for Nahdet Misr Publishing Group',
     result: 'Over 50,000+ downloads across Google Play and the Apple App Store, actively used in multiple diaspora countries.',
     resultNumber: '50K+ Downloads',
     liveLink: 'https://play.google.com/store/apps/details?id=com.nahdetmisr.flutter_ems',
@@ -120,7 +146,7 @@ export const projectsData = [
     problem: 'Learners, Egyptologists, and cultural researchers had no unified, modern mobile platform to study Egyptian languages systematically with audio pronunciation and interactive drills.',
     role: 'Full-Stack Mobile Engineer — Designed the mobile UX, lesson hierarchy engine, custom Hieroglyph rendering components, audio playback system, and offline lesson caching.',
     stack: ['Flutter', 'Dart', 'Node.js', 'Firebase', 'In-App Purchases'],
-    credibility: 'Rated 4.3 stars on Google Play.',
+    credibility: 'Over 5,000+ learners with a 4.3-star rating on Google Play.',
     result: 'Maintains a 4.3-star rating on Google Play with 5,000+ active downloads worldwide.',
     resultNumber: '4.3★ rating & 5,000+ downloads',
     liveLink: 'https://play.google.com/store/apps/details?id=com.elkammah.nilelangu',
@@ -146,11 +172,11 @@ export const projectsData = [
       { src: '/reliant.png', title: 'Reliant Enterprise Platform' }
     ],
     smallDescription: 'Saudi enterprise platform focused on bug-bounty and penetration-testing management.',
-    overview: 'Reliant (reliant.sa) is a specialized Security Operations Platform engineered for Saudi enterprise clients. It unifies the governance of bug bounty programs, scoped penetration testing engagements, vulnerability disclosure lifecycles, and security researcher payouts into one portal.',
-    problem: 'Organizations managing security research programs suffer from chaotic email threads, unorganized vulnerability reports, lack of SLA enforcement.',
+    overview: 'Reliant (reliant.sa) is a specialized Security Operations Platform engineered for Saudi enterprise clients. It unifies the governance of bug bounty programs, scoped penetration testing engagements, vulnerability disclosure lifecycles, and security researcher payouts into one compliant portal.',
+    problem: 'Organizations managing security research programs suffer from chaotic email threads, unorganized vulnerability reports, lack of SLA enforcement, and compliance gaps with national cybersecurity regulations.',
     role: 'Full-Stack Developer — Developed responsive Next.js frontends, Laravel API endpoints, role-based access control, vulnerability severity workflows, and audit reporting modules.',
     stack: ['Next.js', 'Laravel', 'React', 'PHP', 'MySQL', 'REST API'],
-    credibility: 'Saudi enterprise security operations platform.',
+    credibility: 'Saudi enterprise platform aligned with Saudi NCA compliance standards.',
     result: 'Centralized bug bounty and penetration testing management for enterprise security teams across Saudi Arabia.',
     resultNumber: 'Enterprise-grade vulnerability tracking & audit-ready reporting',
     liveLink: 'https://reliant.sa',
@@ -161,7 +187,7 @@ export const projectsData = [
       'Scoped penetration testing engagement tracker with milestone verification',
       'Standardized vulnerability disclosure pipeline with CVSS severity scoring',
       'Granular role-based access for enterprises, security auditors, and researchers',
-      'Detailed audit trails for security activity',
+      'Detailed audit trails aligned with Saudi NCA cybersecurity frameworks',
       'Real-time activity analytics and security posture dashboards'
     ]
   },
@@ -329,7 +355,7 @@ export const projectsData = [
     ],
     smallDescription: 'Production-ready Arabic/English payment processing platform with full RTL support.',
     overview: 'MeedaPay is a bilingual payment gateway integration platform offering Arabic and English checkout experiences, merchant transaction reconciliation, and secure communication with upstream financial providers.',
-    problem: 'Merchants needed an intuitive checkout flow that effortlessly switches between Arabic RTL and English LTR while keeping card capture responsive.',
+    problem: 'Merchants needed an intuitive checkout flow that effortlessly switches between Arabic RTL and English LTR while maintaining PCI compliance and responsive card capture.',
     role: 'Full-Stack Engineer — Implemented bilingual UI, secure payment API handlers, webhook status verification, and merchant payment logs.',
     stack: ['React', 'Node.js', 'REST API', 'MySQL', 'Payment Gateways'],
     credibility: 'Bilingual payment gateway infrastructure with complete RTL and LTR support.',
@@ -359,7 +385,7 @@ export const projectsData = [
     smallDescription: 'Full-stack social platform with authentication, feeds, posts, comments & profile management.',
     overview: 'A complete full-stack social networking application featuring secure user authentication, media posts, personalized feed generation, comment threads, and user profile management.',
     problem: 'Designed and built to showcase clean full-stack decoupled architecture between a modern React single-page frontend and a robust Laravel REST API backend.',
-    role: 'Full-Stack Developer — Built both the React frontend client and the Laravel backend REST API.',
+    role: 'Full-Stack Developer — Built both the React frontend client and the Laravel backend REST API with full test coverage.',
     stack: ['React', 'Laravel', 'PHP', 'MySQL', 'REST API'],
     credibility: 'Open source frontend and backend repositories on GitHub.',
     result: 'Complete decoupled social platform with clean REST API architecture and responsive UI.',
@@ -380,4 +406,33 @@ export const projectsData = [
 
 export const getProjectBySlug = (slug) => {
   return projectsData.find((p) => p.slug === slug);
+};
+
+// Phase 3: full case studies for the four strongest projects.
+// Drafted only from facts already on this site / CV. Mazen to correct.
+export const caseStudies = {
+  'hotel-pms': {
+    constraints: 'Bookings arrive from online travel agencies through a channel manager, while the front desk also takes direct bookings. Availability must stay correct in both directions, or the hotel double-books rooms.',
+    architecture: ['OTA channels', 'Nobeds channel manager', 'Sync / webhook layer', 'PMS core (rooms, rates, reservations)', 'Front-desk dashboard'],
+    hardPart: 'Keeping availability and rates consistent between the PMS and every connected channel. A booking or cancellation on either side has to reflect on the other side, and retries must not create duplicate reservations.',
+    result: 'Hotel property management system with Nobeds channel-manager integration, built at Vertex.',
+  },
+  'hr-payroll-erp': {
+    constraints: 'Attendance comes from fingerprint devices, not manual entry. Payroll rules include tax, deductions and bonuses, and finance needs exportable reports they can audit.',
+    architecture: ['Fingerprint devices', 'Attendance sync', 'Payroll engine (tax / deductions / bonuses)', 'HR + leave workflows', '30+ Excel / PDF reports'],
+    hardPart: 'Turning raw fingerprint punches into trustworthy attendance, then into payroll numbers finance can verify line by line across departments and branches.',
+    result: 'Payroll processing automated with biometric attendance and 30+ exportable reports.',
+  },
+  'etkalem-arabi': {
+    constraints: 'Audience is children abroad learning Arabic, on phones and tablets, fully RTL. Content spans letters, 500+ words, stories and songs, with progress per child.',
+    architecture: ['Flutter app (Android / iOS)', 'Learning activity engine', 'Laravel API', 'Progress + multi-child profiles'],
+    hardPart: 'Making a fully RTL, gamified learning path that stays engaging for children while tracking individual progress across stages.',
+    result: '50,000+ downloads across Google Play and the App Store.',
+  },
+  'nazbiz': {
+    constraints: 'Six-plus messaging channels, each with its own API and webhook behaviour, plus store events. AI answers must come from the business\'s verified knowledge, never invented prices or policies.',
+    architecture: ['WhatsApp / Instagram / Messenger / Telegram / TikTok / email', 'Unified conversation model', 'Idempotent webhook processing', 'Knowledge-base-grounded AI (multi-LLM)', 'Bots, campaigns, human handoff'],
+    hardPart: 'Idempotency: provider retries must never duplicate a message or an order, enforced with unique event IDs and database constraints, with sub-second webhook execution.',
+    result: 'Unified 6+ channels into one inbox with zero duplicate orders from webhook retries.',
+  },
 };

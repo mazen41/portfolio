@@ -8,7 +8,7 @@ import GitHubIcon from '@mui/icons-material/GitHub';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import VerifiedIcon from '@mui/icons-material/Verified';
 import Navbar from '../navbar/Navbar';
-import { getProjectBySlug, projectsData } from '../../projectsData';
+import { getProjectBySlug, projectsData, caseStudies } from '../../projectsData';
 import { pageVariants, easeOutExpo, fadeUp, staggerParent } from '../../motionSystem';
 import { useTheme } from '../../Them';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -20,6 +20,7 @@ export default function ProjectDetail() {
   const { theme } = useTheme();
   const { t } = useLanguage();
   const project = getProjectBySlug(slug);
+  const cs = caseStudies[slug];
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -149,6 +150,7 @@ export default function ProjectDetail() {
         </motion.section>
 
         {/* Featured Mockup / Main Screenshot */}
+        {project.image && (
         <motion.div
           className="case-study-hero-image"
           initial={{ opacity: 0, y: 20 }}
@@ -160,6 +162,7 @@ export default function ProjectDetail() {
             <div className="hero-floating-badge">{project.badge}</div>
           )}
         </motion.div>
+        )}
 
         {/* Core Case Study Grid */}
         <div className="case-study-grid">
@@ -176,6 +179,34 @@ export default function ProjectDetail() {
               <h2 className="section-heading">{t('pdRoleHeading')}</h2>
               <p className="section-body" dir="ltr">{project.role}</p>
             </section>
+
+            {cs && (
+              <>
+                <section className="case-section">
+                  <h2 className="section-heading">Constraints</h2>
+                  <p className="section-body" dir="ltr">{cs.constraints}</p>
+                </section>
+                <section className="case-section">
+                  <h2 className="section-heading">Architecture</h2>
+                  <div className="arch-diagram" dir="ltr" role="img" aria-label={cs.architecture.join(' to ')}>
+                    {cs.architecture.map((node, i) => (
+                      <span key={node} className="arch-node-wrap">
+                        <span className="arch-node">{node}</span>
+                        {i < cs.architecture.length - 1 && <span className="arch-arrow" aria-hidden="true">→</span>}
+                      </span>
+                    ))}
+                  </div>
+                </section>
+                <section className="case-section">
+                  <h2 className="section-heading">The hard part</h2>
+                  <p className="section-body" dir="ltr">{cs.hardPart}</p>
+                </section>
+                <section className="case-section">
+                  <h2 className="section-heading">Result</h2>
+                  <p className="section-body" dir="ltr">{cs.result}</p>
+                </section>
+              </>
+            )}
 
             {/* Key Features */}
             {project.features && project.features.length > 0 && (

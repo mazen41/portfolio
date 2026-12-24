@@ -487,3 +487,9 @@
     margin-bottom: 36px;
   }
 }
+
+/* Phase 3 architecture diagram */
+.arch-diagram{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.arch-node-wrap{display:inline-flex;align-items:center;gap:8px}
+.arch-node{border:1px solid var(--line2);border-radius:8px;padding:10px 14px;font-size:var(--fs-2);font-weight:600;background:var(--card)}
+.arch-arrow{color:var(--accent);font-weight:700}
