@@ -9,18 +9,15 @@ import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import SmartToyIcon from '@mui/icons-material/SmartToy';
 import VerifiedIcon from '@mui/icons-material/Verified';
-import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import Navbar from '../navbar/Navbar';
 import { pageVariants, easeOutExpo, fadeUp, staggerParent } from '../../motionSystem';
-import { whatsappLink } from '../../contactConfig';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { useMazIntro } from '../intro/MazIntro';
-import HeroRobot from '../intro/HeroRobot';
 import './welcome.css';
 
-// Stats are limited to claims the CV supports.
+// Stats accurate to actual codebase & CV (12 shipped featured projects displayed on the site)
 const STATS = [
   { value: '6+',  key: 'hStatYears' },
+  { value: '12+', key: 'hStatProjects' },
   { value: '50K+', key: 'hStatDownloads' },
   { value: '3',   key: 'hStatCountries' },
 ];
@@ -67,8 +64,7 @@ const SERVICES = [
 
 export default function Welcome() {
   const { t } = useLanguage();
-  const { heroRobotActive } = useMazIntro();
-  useSeo({ title: 'Mazen Hossny | Full-Stack Developer for Salla Stores, SaaS and Mobile Apps', description: 'Full-stack developer for Salla stores, SaaS and mobile apps. Laravel, Next.js, Flutter. 50K+ app downloads, live in Egypt, Saudi Arabia and the UAE.', path: '/' });
+  useSeo({ title: 'Mazen Hossny | Full-Stack Developer — Complete Systems, API Integrations, Mobile Apps', description: 'I build complete systems, API integrations and mobile apps. Laravel, Next.js, Flutter. 6 years, 50,000+ app downloads, live in Egypt, Saudi Arabia and the UAE.', path: '/' });
   return (
     <motion.main
       className="home-page"
@@ -79,10 +75,6 @@ export default function Welcome() {
       transition={{ duration: 0.35, ease: easeOutExpo }}
     >
       <Navbar />
-
-      {/* Background orbs */}
-      <div className="orb orb-1" aria-hidden />
-      <div className="orb orb-2" aria-hidden />
 
       <div className="home-shell">
 
@@ -129,34 +121,17 @@ export default function Welcome() {
               variants={fadeUp}
               transition={{ duration: 0.4, ease: easeOutExpo, delay: 0.16 }}
             >
-              <a
-                href={whatsappLink("Hi Mazen, I found your portfolio and I'd like to talk about a project.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-whatsapp"
-              >
-                <WhatsAppIcon style={{ fontSize: 18 }} /> {t('hWaBtn')}
-              </a>
               <Link to="/projects" className="btn-ghost">{t('hViewWork')}</Link>
               <Link to="/contact"  className="btn-ghost">{t('hGetInTouch')}</Link>
-              <a
-                href="/resume.pdf"
-                download
-                className="btn-cv"
-                aria-label={t('hDownloadCvAria')}
-              >
-                {t('hDownloadCv')}
-              </a>
             </motion.div>
           </div>
 
           {/* Right Column: Interactive Product Mockup */}
           <motion.div
-            className={`hero-visual-col${heroRobotActive ? ' has-robot' : ''}`}
+            className="hero-visual-col"
             variants={fadeUp}
             transition={{ duration: 0.5, ease: easeOutExpo, delay: 0.2 }}
           >
-            <HeroRobot />
             <div className="hero-mockup-frame">
               <div className="mockup-window-header">
                 <span className="mockup-dot red" />
@@ -201,6 +176,8 @@ export default function Welcome() {
         {/* ── Credibility Highlight Ribbon ─────────────────── */}
         <div className="credibility-ribbon">
           <span className="ribbon-label">{t('hCredLabel')}</span>
+          <span className="ribbon-text">{t('hCredText1')} <strong>{t('hCredNahdet')}</strong></span>
+          <span className="ribbon-divider">•</span>
           <span className="ribbon-text">{t('hCredText2')} <strong>{t('hCredStores')}</strong></span>
         </div>
 
