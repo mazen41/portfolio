@@ -1,12 +1,12 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
+import { ThemeProvider, useTheme } from './Them';
 const Welcome = lazy(() => import('./components/welcome/Welcome'));
 const Contact = lazy(() => import('./components/contact/Contact'));
 const About = lazy(() => import('./components/about/About'));
 const Projects = lazy(() => import('./components/projects/Projects'));
 const ProjectDetail = lazy(() => import('./components/projects/ProjectDetail'));
-import { ThemeProvider, useTheme } from './Them';
 const NotFound = lazy(() => import('./components/NotFound'));
 
 function Inner() {
