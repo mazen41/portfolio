@@ -12,6 +12,7 @@ import VerifiedIcon from '@mui/icons-material/Verified';
 import Navbar from '../navbar/Navbar';
 import { pageVariants, easeOutExpo, fadeUp, staggerParent } from '../../motionSystem';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { testimonials } from '../../data/testimonials';
 import './welcome.css';
 
 // Stats accurate to actual codebase & CV (12 shipped featured projects displayed on the site)
@@ -34,31 +35,43 @@ const SERVICES = [
     icon: <DevicesIcon className="service-icon" />,
     titleKey: 'hServ1Title',
     descKey: 'hServ1Desc',
-    price: '$250',
+    price: '$750',
   },
   {
     icon: <ShoppingBagIcon className="service-icon" />,
     titleKey: 'hServ2Title',
     descKey: 'hServ2Desc',
-    price: '$500',
+    price: '$1,500',
   },
   {
     icon: <DashboardIcon className="service-icon" />,
     titleKey: 'hServ3Title',
     descKey: 'hServ3Desc',
-    price: '$1,500',
+    price: '$4,500',
   },
   {
     icon: <SmartToyIcon className="service-icon" />,
     titleKey: 'hServ4Title',
     descKey: 'hServ4Desc',
-    price: '$300',
+    price: '$950',
   },
   {
     icon: <BugReportIcon className="service-icon" />,
     titleKey: 'hServ5Title',
     descKey: 'hServ5Desc',
-    price: '$15/hr',
+    price: '$299',
+  },
+  {
+    icon: <ShoppingBagIcon className="service-icon" />,
+    titleKey: 'hServ6Title',
+    descKey: 'hServ6Desc',
+    price: '$2,500',
+  },
+  {
+    icon: <VerifiedIcon className="service-icon" />,
+    titleKey: 'hServ7Title',
+    descKey: 'hServ7Desc',
+    price: '$499/mo',
   },
 ];
 
@@ -213,6 +226,20 @@ export default function Welcome() {
           </div>
           <p className="services-note">{t('hServNote')}</p>
         </section>
+
+        {testimonials.length > 0 && (
+          <section className="testimonials-section">
+            <h2 className="section-title">{t('hTestiTitle')}</h2>
+            <div className="services-grid">
+              {testimonials.map((item, i) => (
+                <figure key={i} className="service-card">
+                  <blockquote className="service-body">{item.quote}</blockquote>
+                  <figcaption className="service-title">{item.name}{item.role ? ` — ${item.role}` : ''}{item.company ? `, ${item.company}` : ''}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* ── Bottom CTA ───────────────────────────────────── */}
         <section className="home-final-cta">
