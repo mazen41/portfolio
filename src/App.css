@@ -1,192 +1,47 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
 
-/* ═══════════════════════════════════════════════════════
-   DESIGN TOKENS
-═══════════════════════════════════════════════════════ */
+/* Design system — phase 1. One accent, flat surfaces, 8-step type, 4px spacing. */
 :root {
-  --bg:      #060e18;
-  --bg2:     #0c1a27;
-  --bg3:     #0f2030;
-  --text:    #e8f8ff;
-  --muted:   #7a9bb0;
-  --muted2:  #4a6a80;
-  --card:    rgba(12, 26, 40, 0.82);
-  --line:    rgba(42, 246, 255, 0.1);
-  --line2:   rgba(255,255,255,0.08);
-  --accent:  #2af6ff;
-  --accent2: #7efff5;
-  --accent3: #0099b0;
-  --green:   #22d47a;
-  --radius:  18px;
-  --radius-sm: 10px;
+  --bg:#0B0F14; --bg2:#11161D; --bg3:#171E27;
+  --text:#F2F5F7; --muted:#A7B3BE; --muted2:#8A97A3;
+  --card:#11161D; --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.12);
+  --accent:#38BDF8; --accent2:#38BDF8; --accent3:#38BDF8; --green:#38BDF8;
+  --on-accent:#06202E; --radius:12px; --radius-sm:8px;
+  --fs-1:12px; --fs-2:14px; --fs-3:16px; --fs-4:18px;
+  --fs-5:22px; --fs-6:28px; --fs-7:40px; --fs-8:56px;
+  --sp-1:4px; --sp-2:8px; --sp-3:16px; --sp-4:24px;
+  --sp-5:32px; --sp-6:48px; --sp-7:72px; --sp-8:112px;
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
-
 :root.light {
-  --bg:      #ffffff;
-  --bg2:     #f8f9fb;
-  --bg3:     #f0f2f5;
-  --text:    #111111;
-  --muted:   #4a4a4a;
-  --muted2:  #888888;
-  --card:    rgba(255,255,255,0.97);
-  --line:    rgba(5, 134, 167, 0.18);
-  --line2:   rgba(0,0,0,0.10);
-  --accent:  #0586a7;
-  --accent2: #0cb8d4;
-  --accent3: #057a99;
-  --green:   #1a8c00;
+  --bg:#FAFAF8; --bg2:#FFFFFF; --bg3:#F1F2EF;
+  --text:#10151B; --muted:#3F4A55; --muted2:#55626E;
+  --card:#FFFFFF; --line:rgba(16,21,27,.14); --line2:rgba(16,21,27,.14);
+  --accent:#0E7C9C; --accent2:#0E7C9C; --accent3:#0E7C9C; --green:#0E7C9C;
+  --on-accent:#FFFFFF;
 }
-
-/* ═══════════════════════════════════════════════════════
-   RESET & BASE
-═══════════════════════════════════════════════════════ */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'Inter', sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  background-color: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  cursor: none;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);font-size:var(--fs-3);line-height:1.5;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+img{display:block;max-width:100%;height:auto}
+.App{position:relative;min-height:100vh}
+.page-shell{max-width:1200px;margin:0 auto;padding:var(--sp-8) var(--sp-4) var(--sp-7)}
+.grid-12{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--sp-4)}
+@media(max-width:768px){.grid-12{grid-template-columns:1fr}.page-shell{padding:var(--sp-7) var(--sp-3) var(--sp-6)}}
+.section-title{font-size:clamp(var(--fs-6),5vw,var(--fs-7));font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.glass{background:var(--card);border:1px solid var(--line2);border-radius:var(--radius)}
+.gradient-text{color:var(--accent)}
+.pill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;font-size:var(--fs-1);font-weight:600;letter-spacing:.04em;border:1px solid var(--line2);color:var(--muted)}
+.divider{height:1px;background:var(--line2);margin:var(--sp-5) 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity 280ms ease-out,transform 280ms ease-out}
+.reveal.is-visible{opacity:1;transform:none}
+.btn-whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:12px 22px;border-radius:999px;background:#25d366;color:#04240f;font-weight:700;font-size:var(--fs-2);transition:opacity .2s}
+.btn-whatsapp:hover{opacity:.9}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
 }
-
-/* Subtle dot grid — only on dark */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: radial-gradient(rgba(42,246,255,0.12) 1px, transparent 1px);
-  background-size: 28px 28px;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-:root:not(.light) body::before { opacity: 1; }
-
-a { color: inherit; text-decoration: none; }
-button { font-family: inherit; }
-img { display: block; max-width: 100%; }
-
-/* ═══════════════════════════════════════════════════════
-   CUSTOM CURSOR — CSS only, no framer overhead
-═══════════════════════════════════════════════════════ */
-.cursor {
-  position: fixed;
-  width: 28px;
-  height: 28px;
-  border: 1.5px solid var(--accent);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 99999;
-  transform: translate(-50%, -50%);
-  transition: transform 0.08s linear, width 0.2s, height 0.2s, opacity 0.2s, border-color 0.2s;
-  mix-blend-mode: screen;
-  will-change: transform;
-}
-.cursor-dot {
-  position: fixed;
-  width: 5px;
-  height: 5px;
-  background: var(--accent);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 100000;
-  transform: translate(-50%, -50%);
-  transition: transform 0.04s linear;
-  will-change: transform;
-}
-
-/* Hidden until the pointer moves, so it never sits in the top-left corner. */
-.cursor, .cursor-dot { opacity: 0; }
-.cursor.is-on, .cursor-dot.is-on { opacity: 1; }
-
-/* ═══════════════════════════════════════════════════════
-   LAYOUT HELPERS
-═══════════════════════════════════════════════════════ */
-.App {
-  position: relative;
-  min-height: 100vh;
-}
-
-.page-shell {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 110px 24px 80px;
-}
-
-.section-title {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(2rem, 5vw, 3.8rem);
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
-}
-
-/* Glass card */
-.glass {
-  background: var(--card);
-  border: 1px solid var(--line2);
-  border-radius: var(--radius);
-}
-
-/* Accent gradient text */
-.gradient-text {
-  background: linear-gradient(120deg, var(--accent), var(--accent2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Pill badge */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  border: 1px solid var(--line);
-  color: var(--muted);
-  background: rgba(42,246,255,0.04);
-}
-
-/* Divider */
-.divider {
-  height: 1px;
-  background: var(--line);
-  margin: 32px 0;
-}
-
-/* Scrollbar */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
-
-/* Focus ring */
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-
-
-/* ── WhatsApp button (hero, contact, error and success panels) ── */
-.btn-whatsapp {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 22px;
-  border-radius: 999px;
-  background: #25d366;
-  color: #04240f;
-  font-weight: 700;
-  font-size: 0.92rem;
-  text-decoration: none;
-  transition: opacity 0.2s, transform 0.2s;
-}
-.btn-whatsapp:hover { opacity: 0.9; transform: translateY(-1px); }

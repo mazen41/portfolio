@@ -4,13 +4,13 @@ html[lang="ar"] body,
 html[lang="ar"] *,
 html[lang="ar"] *::before,
 html[lang="ar"] *::after {
-  font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
   letter-spacing: normal;
 }
 
 /* Keep Latin brand text and code-like words readable inside Arabic lines. */
 html[lang="ar"] .nav-brand-text {
-  font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif;
 }
 
 /* Mobile drawer opens from the left in RTL. */
